@@ -1,443 +1,194 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta http-equiv=Content-Type content="text/html; charset=utf-8">
-<meta name=Generator content="Microsoft Word 15 (filtered)">
-<style>
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:DengXian;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
-@font-face
-	{font-family:"\@DengXian";
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0in;
-	font-size:10.0pt;
-	font-family:"Calibri",sans-serif;}
-.MsoChpDefault
-	{font-size:10.0pt;
-	font-family:"Calibri",sans-serif;}
- /* Page Definitions */
- @page WordSection1
-	{size:595.3pt 841.9pt;
-	margin:1.0in 1.25in 1.0in 1.25in;}
-div.WordSection1
-	{page:WordSection1;}
--->
-</style>
+<meta charset="UTF-8" />
+<title>3D Hand-Controlled Particle System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- Vercel Web Analytics -->
+<script defer src="https://cdn.vercel-insights.com/v1/script.debug.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+  }
+  #info {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    color: #0ff;
+    font-family: monospace;
+    z-index: 10;
+    background: rgba(0,0,0,0.6);
+    padding: 8px;
+    border-radius: 8px;
+  }
+</style>
 </head>
 
-<body lang=EN-US style='word-wrap:break-word'>
-
-<div class=WordSection1>
-
-<p class=MsoNormal>&lt;!DOCTYPE html&gt;</p>
-
-<p class=MsoNormal>&lt;html lang=&quot;en&quot;&gt;</p>
-
-<p class=MsoNormal>&lt;head&gt;</p>
-
-<p class=MsoNormal>&lt;meta charset=&quot;UTF-8&quot; /&gt;</p>
-
-<p class=MsoNormal>&lt;title&gt;3D Hand-Controlled Particle
-System&lt;/title&gt;</p>
-
-<p class=MsoNormal>&lt;meta name=&quot;viewport&quot;
-content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>&lt;style&gt;</p>
-
-<p class=MsoNormal>  body {</p>
-
-<p class=MsoNormal>    margin: 0;</p>
-
-<p class=MsoNormal>    overflow: hidden;</p>
-
-<p class=MsoNormal>    background: #000;</p>
-
-<p class=MsoNormal>  }</p>
-
-<p class=MsoNormal>  #info {</p>
-
-<p class=MsoNormal>    position: fixed;</p>
-
-<p class=MsoNormal>    top: 10px;</p>
-
-<p class=MsoNormal>    left: 10px;</p>
-
-<p class=MsoNormal>    color: #0ff;</p>
-
-<p class=MsoNormal>    font-family: monospace;</p>
-
-<p class=MsoNormal>    z-index: 10;</p>
-
-<p class=MsoNormal>    background: rgba(0,0,0,0.6);</p>
-
-<p class=MsoNormal>    padding: 8px;</p>
-
-<p class=MsoNormal>    border-radius: 8px;</p>
-
-<p class=MsoNormal>  }</p>
-
-<p class=MsoNormal>&lt;/style&gt;</p>
-
-<p class=MsoNormal>&lt;/head&gt;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>&lt;body&gt;</p>
-
-<p class=MsoNormal>&lt;div id=&quot;info&quot;&gt;</p>
-
-<p class=MsoNormal>  ✋ Hand Gesture Controls&lt;br&gt;</p>
-
-<p class=MsoNormal>  Pinch → Heart&lt;br&gt;</p>
-
-<p class=MsoNormal>  Medium → Saturn&lt;br&gt;</p>
-
-<p class=MsoNormal>  Wide → Firework</p>
-
-<p class=MsoNormal>&lt;/div&gt;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>&lt;!-- Three.js --&gt;</p>
-
-<p class=MsoNormal>&lt;script src=&quot;https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js&quot;&gt;&lt;/script&gt;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>&lt;!-- MediaPipe --&gt;</p>
-
-<p class=MsoNormal>&lt;script
-src=&quot;https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js&quot;&gt;&lt;/script&gt;</p>
-
-<p class=MsoNormal>&lt;script
-src=&quot;https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js&quot;&gt;&lt;/script&gt;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>&lt;script&gt;</p>
-
-<p class=MsoNormal>/* ============================</p>
-
-<p class=MsoNormal>   THREE.JS SCENE</p>
-
-<p class=MsoNormal>============================ */</p>
-
-<p class=MsoNormal>const scene = new THREE.Scene();</p>
-
-<p class=MsoNormal>const camera3D = new THREE.PerspectiveCamera(75, innerWidth
-/ innerHeight, 0.1, 1000);</p>
-
-<p class=MsoNormal>camera3D.position.z = 6;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>const renderer = new THREE.WebGLRenderer({ antialias: true
-});</p>
-
-<p class=MsoNormal>renderer.setSize(innerWidth, innerHeight);</p>
-
-<p class=MsoNormal>renderer.setPixelRatio(devicePixelRatio);</p>
-
-<p class=MsoNormal>document.body.appendChild(renderer.domElement);</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>/* ============================</p>
-
-<p class=MsoNormal>   PARTICLES</p>
-
-<p class=MsoNormal>============================ */</p>
-
-<p class=MsoNormal>const COUNT = 8000;</p>
-
-<p class=MsoNormal>const geometry = new THREE.BufferGeometry();</p>
-
-<p class=MsoNormal>const positions = new Float32Array(COUNT * 3);</p>
-
-<p class=MsoNormal>const colors = new Float32Array(COUNT * 3);</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>for (let i = 0; i &lt; COUNT; i++) {</p>
-
-<p class=MsoNormal>  positions[i*3] = Math.random() - 0.5;</p>
-
-<p class=MsoNormal>  positions[i*3+1] = Math.random() - 0.5;</p>
-
-<p class=MsoNormal>  positions[i*3+2] = Math.random() - 0.5;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  colors[i*3] = Math.random();</p>
-
-<p class=MsoNormal>  colors[i*3+1] = Math.random();</p>
-
-<p class=MsoNormal>  colors[i*3+2] = Math.random();</p>
-
-<p class=MsoNormal>}</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>geometry.setAttribute('position', new
-THREE.BufferAttribute(positions, 3));</p>
-
-<p class=MsoNormal>geometry.setAttribute('color', new
-THREE.BufferAttribute(colors, 3));</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>const material = new THREE.PointsMaterial({</p>
-
-<p class=MsoNormal>  size: 0.03,</p>
-
-<p class=MsoNormal>  vertexColors: true</p>
-
-<p class=MsoNormal>});</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>const particles = new THREE.Points(geometry, material);</p>
-
-<p class=MsoNormal>scene.add(particles);</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>/* ============================</p>
-
-<p class=MsoNormal>   SHAPES</p>
-
-<p class=MsoNormal>============================ */</p>
-
-<p class=MsoNormal>function heart(i, total) {</p>
-
-<p class=MsoNormal>  const t = i / total * Math.PI * 2;</p>
-
-<p class=MsoNormal>  return [</p>
-
-<p class=MsoNormal>    0.16 * Math.pow(Math.sin(t), 3),</p>
-
-<p class=MsoNormal>    0.13 * Math.cos(t) - 0.05 * Math.cos(2*t),</p>
-
-<p class=MsoNormal>    0</p>
-
-<p class=MsoNormal>  ];</p>
-
-<p class=MsoNormal>}</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>function saturn(i, total) {</p>
-
-<p class=MsoNormal>  const t = i / total * Math.PI * 2;</p>
-
-<p class=MsoNormal>  return [</p>
-
-<p class=MsoNormal>    Math.cos(t) * 1.2,</p>
-
-<p class=MsoNormal>    Math.sin(t) * 0.3,</p>
-
-<p class=MsoNormal>    Math.sin(t) * 0.4</p>
-
-<p class=MsoNormal>  ];</p>
-
-<p class=MsoNormal>}</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>function firework() {</p>
-
-<p class=MsoNormal>  return [</p>
-
-<p class=MsoNormal>    (Math.random() - 0.5) * 2,</p>
-
-<p class=MsoNormal>    (Math.random() - 0.5) * 2,</p>
-
-<p class=MsoNormal>    (Math.random() - 0.5) * 2</p>
-
-<p class=MsoNormal>  ];</p>
-
-<p class=MsoNormal>}</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>let activeShape = heart;</p>
-
-<p class=MsoNormal>let spread = 1;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>/* ============================</p>
-
-<p class=MsoNormal>   HAND TRACKING</p>
-
-<p class=MsoNormal>============================ */</p>
-
-<p class=MsoNormal>const video = document.createElement(&quot;video&quot;);</p>
-
-<p class=MsoNormal>video.style.display = &quot;none&quot;;</p>
-
-<p class=MsoNormal>document.body.appendChild(video);</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>const hands = new Hands({</p>
-
-<p class=MsoNormal>  locateFile: f =&gt;
-`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`</p>
-
-<p class=MsoNormal>});</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>hands.setOptions({</p>
-
-<p class=MsoNormal>  maxNumHands: 1,</p>
-
-<p class=MsoNormal>  minDetectionConfidence: 0.7,</p>
-
-<p class=MsoNormal>  minTrackingConfidence: 0.7</p>
-
-<p class=MsoNormal>});</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>hands.onResults(results =&gt; {</p>
-
-<p class=MsoNormal>  if (!results.multiHandLandmarks.length) return;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  const h = results.multiHandLandmarks[0];</p>
-
-<p class=MsoNormal>  const thumb = h[4];</p>
-
-<p class=MsoNormal>  const index = h[8];</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  const dist = Math.hypot(thumb.x - index.x, thumb.y -
-index.y);</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  spread = THREE.MathUtils.clamp(dist * 8, 0.7, 4);</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  if (dist &lt; 0.04) activeShape = heart;</p>
-
-<p class=MsoNormal>  else if (dist &lt; 0.08) activeShape = saturn;</p>
-
-<p class=MsoNormal>  else activeShape = firework;</p>
-
-<p class=MsoNormal>});</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>const cam = new Camera(video, {</p>
-
-<p class=MsoNormal>  onFrame: async () =&gt; await hands.send({ image: video
-}),</p>
-
-<p class=MsoNormal>  width: 640,</p>
-
-<p class=MsoNormal>  height: 480</p>
-
-<p class=MsoNormal>});</p>
-
-<p class=MsoNormal>cam.start();</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>/* ============================</p>
-
-<p class=MsoNormal>   ANIMATION LOOP</p>
-
-<p class=MsoNormal>============================ */</p>
-
-<p class=MsoNormal>function animate() {</p>
-
-<p class=MsoNormal>  requestAnimationFrame(animate);</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  const pos = geometry.attributes.position.array;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  for (let i = 0; i &lt; COUNT; i++) {</p>
-
-<p class=MsoNormal>    const [x,y,z] = activeShape(i, COUNT);</p>
-
-<p class=MsoNormal>    pos[i*3]   = x * spread;</p>
-
-<p class=MsoNormal>    pos[i*3+1] = y * spread;</p>
-
-<p class=MsoNormal>    pos[i*3+2] = z * spread;</p>
-
-<p class=MsoNormal>  }</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  geometry.attributes.position.needsUpdate = true;</p>
-
-<p class=MsoNormal>  particles.rotation.y += 0.002;</p>
-
-<p class=MsoNormal>  particles.rotation.x += 0.001;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>  renderer.render(scene, camera3D);</p>
-
-<p class=MsoNormal>}</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>animate();</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
-<p class=MsoNormal>/* ============================</p>
-
-<p class=MsoNormal>   RESIZE</p>
-
-<p class=MsoNormal>============================ */</p>
-
-<p class=MsoNormal>addEventListener(&quot;resize&quot;, () =&gt; {</p>
-
-<p class=MsoNormal>  camera3D.aspect = innerWidth / innerHeight;</p>
-
-<p class=MsoNormal>  camera3D.updateProjectionMatrix();</p>
-
-<p class=MsoNormal>  renderer.setSize(innerWidth, innerHeight);</p>
-
-<p class=MsoNormal>});</p>
-
-<p class=MsoNormal>&lt;/script&gt;</p>
-
-<p class=MsoNormal>&lt;/body&gt;</p>
-
-<p class=MsoNormal>&lt;/html&gt;</p>
-
-<p class=MsoNormal>&nbsp;</p>
-
+<body>
+<div id="info">
+  ✋ Hand Gesture Controls<br>
+  Pinch → Heart<br>
+  Medium → Saturn<br>
+  Wide → Firework
 </div>
 
-</body>
+<!-- Three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
 
+<!-- MediaPipe -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<script>
+/* ============================
+   THREE.JS SCENE
+============================ */
+const scene = new THREE.Scene();
+const camera3D = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);
+camera3D.position.z = 6;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(devicePixelRatio);
+document.body.appendChild(renderer.domElement);
+
+/* ============================
+   PARTICLES
+============================ */
+const COUNT = 8000;
+const geometry = new THREE.BufferGeometry();
+const positions = new Float32Array(COUNT * 3);
+const colors = new Float32Array(COUNT * 3);
+
+for (let i = 0; i < COUNT; i++) {
+  positions[i*3] = Math.random() - 0.5;
+  positions[i*3+1] = Math.random() - 0.5;
+  positions[i*3+2] = Math.random() - 0.5;
+
+  colors[i*3] = Math.random();
+  colors[i*3+1] = Math.random();
+  colors[i*3+2] = Math.random();
+}
+
+geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+const material = new THREE.PointsMaterial({
+  size: 0.03,
+  vertexColors: true
+});
+
+const particles = new THREE.Points(geometry, material);
+scene.add(particles);
+
+/* ============================
+   SHAPES
+============================ */
+function heart(i, total) {
+  const t = i / total * Math.PI * 2;
+  return [
+    0.16 * Math.pow(Math.sin(t), 3),
+    0.13 * Math.cos(t) - 0.05 * Math.cos(2*t),
+    0
+  ];
+}
+
+function saturn(i, total) {
+  const t = i / total * Math.PI * 2;
+  return [
+    Math.cos(t) * 1.2,
+    Math.sin(t) * 0.3,
+    Math.sin(t) * 0.4
+  ];
+}
+
+function firework() {
+  return [
+    (Math.random() - 0.5) * 2,
+    (Math.random() - 0.5) * 2,
+    (Math.random() - 0.5) * 2
+  ];
+}
+
+let activeShape = heart;
+let spread = 1;
+
+/* ============================
+   HAND TRACKING
+============================ */
+const video = document.createElement("video");
+video.style.display = "none";
+document.body.appendChild(video);
+
+const hands = new Hands({
+  locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`
+});
+
+hands.setOptions({
+  maxNumHands: 1,
+  minDetectionConfidence: 0.7,
+  minTrackingConfidence: 0.7
+});
+
+hands.onResults(results => {
+  if (!results.multiHandLandmarks.length) return;
+
+  const h = results.multiHandLandmarks[0];
+  const thumb = h[4];
+  const index = h[8];
+
+  const dist = Math.hypot(thumb.x - index.x, thumb.y - index.y);
+
+  spread = THREE.MathUtils.clamp(dist * 8, 0.7, 4);
+
+  if (dist < 0.04) activeShape = heart;
+  else if (dist < 0.08) activeShape = saturn;
+  else activeShape = firework;
+});
+
+const cam = new Camera(video, {
+  onFrame: async () => await hands.send({ image: video }),
+  width: 640,
+  height: 480
+});
+cam.start();
+
+/* ============================
+   ANIMATION LOOP
+============================ */
+function animate() {
+  requestAnimationFrame(animate);
+
+  const pos = geometry.attributes.position.array;
+
+  for (let i = 0; i < COUNT; i++) {
+    const [x,y,z] = activeShape(i, COUNT);
+    pos[i*3]   = x * spread;
+    pos[i*3+1] = y * spread;
+    pos[i*3+2] = z * spread;
+  }
+
+  geometry.attributes.position.needsUpdate = true;
+  particles.rotation.y += 0.002;
+  particles.rotation.x += 0.001;
+
+  renderer.render(scene, camera3D);
+}
+
+animate();
+
+/* ============================
+   RESIZE
+============================ */
+addEventListener("resize", () => {
+  camera3D.aspect = innerWidth / innerHeight;
+  camera3D.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
 </html>
